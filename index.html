@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sanjack - Graphic Designer and Digital Illustrator Portfolio"
+    />
+    <title>SANJACK. — Creative Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ATMOSPHERIC BACKGROUND -->
+    <canvas id="particleCanvas" class="background-canvas"></canvas>
+
+    <!-- Background Effects -->
+    <div class="noise"></div>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+      <a href="#home" class="logo">SANJACK<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#works" class="nav-link">Works</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="nav-cta">LET'S TALK ↗</a>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero section" id="home">
+        <div class="hero-info reveal">
+          <span class="eyebrow">
+            <span class="status-dot"></span>
+            AVAILABLE FOR CREATIVE PROJECTS
+          </span>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-pretitle reveal">CREATIVE MIND / VISUAL STORYTELLER</p>
+
+          <h1 class="hero-title reveal">
+            SAN<span>JACK</span><span class="hero-dot">.</span>
+          </h1>
+
+          <div class="hero-bottom reveal">
+            <p class="hero-description">
+              Turning imagination into visual experiences. Exploring ideas
+              through design, illustration, and digital creativity.
+            </p>
+
+            <a href="#works" class="explore-link">
+              EXPLORE MY WORKS
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-decoration">
+          <span>THE ART OF VISUAL STORYTELLING</span>
+          <span>EST. 2026</span>
+        </div>
+
+        <div class="scroll-indicator">
+          <span></span>
+          SCROLL TO EXPLORE
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="about section" id="about">
+        <div class="section-heading reveal">
+          <span class="section-number">01 / ABOUT</span>
+          <span class="section-line"></span>
+          <span class="section-caption">BEHIND THE NAME</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-image reveal">
+            <img
+              src="assets/images/profile.jpg"
+              alt="Sanjack Profile"
+              onerror="this.style.display = 'none'"
+            />
+
+            <div class="image-placeholder">
+              <span>S</span>
+              <small>YOUR PORTRAIT HERE</small>
+            </div>
+
+            <div class="image-label">CREATIVE IDENTITY — 001</div>
+          </div>
+
+          <div class="about-content reveal">
+            <span class="subheading">A LITTLE INTRODUCTION</span>
+
+            <h2>
+              Not just creating,
+              <span>but telling stories.</span>
+            </h2>
+
+            <p>
+              Hello, I'm Sanjack. A creative enthusiast with an interest in
+              graphic design, digital illustration, and visual storytelling.
+            </p>
+
+            <p>
+              I believe every visual has its own story. Through colors, shapes,
+              and compositions, I explore ways to transform simple ideas into
+              meaningful experiences.
+            </p>
+
+            <div class="about-details">
+              <div>
+                <span>NAME</span>
+                <strong>Sanjack</strong>
+              </div>
+              <div>
+                <span>ROLE</span>
+                <strong>Graphic Designer</strong>
+              </div>
+              <div>
+                <span>INTEREST</span>
+                <strong>Digital Illustration & UI/UX</strong>
+              </div>
+              <div>
+                <span>LOCATION</span>
+                <strong>Indonesia</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKS -->
+      <section class="works section" id="works">
+        <div class="section-heading reveal">
+          <span class="section-number">02 / PORTFOLIO</span>
+          <span class="section-line"></span>
+          <span class="section-caption">SELECTED WORKS</span>
+        </div>
+
+        <div class="works-header reveal">
+          <h2>Things I've <span>created.</span></h2>
+          <p>A collection of ideas, experiments, and visual works.</p>
+        </div>
+
+        <!-- INTERACTIVE PROJECT TIMELINE -->
+
+        <div class="works-timeline reveal">
+          <div class="timeline-top">
+            <span>CREATIVE TIMELINE</span>
+            <span>01 — 03</span>
+          </div>
+
+          <!-- Timeline Navigation -->
+          <div class="timeline-track">
+            <div class="timeline-line"></div>
+            <div class="timeline-progress" id="timelineProgress"></div>
+
+            <button
+              class="timeline-node active"
+              data-project="0"
+              aria-label="Project 1"
+            >
+              <span>01</span>
+            </button>
+
+            <button
+              class="timeline-node"
+              data-project="1"
+              aria-label="Project 2"
+            >
+              <span>02</span>
+            </button>
+
+            <button
+              class="timeline-node"
+              data-project="2"
+              aria-label="Project 3"
+            >
+              <span>03</span>
+            </button>
+          </div>
+
+          <!-- Timeline Project Detail -->
+
+          <div class="timeline-projects">
+            <!-- PROJECT 01 -->
+            <article class="timeline-project active">
+              <div class="timeline-meta">
+                <span>01 / GRAPHIC DESIGN</span>
+                <span>2026</span>
+              </div>
+
+              <div class="timeline-project-content">
+                <div class="timeline-image">
+                  <img
+                    src="assets/images/project-1.jpg"
+                    alt="Graphic Design Project"
+                    onerror="this.style.display = 'none'"
+                  />
+
+                  <span class="timeline-placeholder">01</span>
+                </div>
+
+                <div class="timeline-description">
+                  <span class="subheading">SELECTED WORK — 001</span>
+
+                  <h3>Visual Exploration</h3>
+
+                  <p>
+                    Exploring visual identity through composition, typography,
+                    and creative experimentation.
+                  </p>
+
+                  <div class="project-tags">
+                    <span>Graphic Design</span>
+                    <span>Visual Art</span>
+                  </div>
+
+                  <a href="#" class="timeline-view"> EXPLORE PROJECT ↗ </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 02 -->
+            <article class="timeline-project">
+              <div class="timeline-meta">
+                <span>02 / DIGITAL ART</span>
+                <span>2026</span>
+              </div>
+
+              <div class="timeline-project-content">
+                <div class="timeline-image">
+                  <img
+                    src="assets/images/project-2.jpg"
+                    alt="Digital Illustration"
+                    onerror="this.style.display = 'none'"
+                  />
+
+                  <span class="timeline-placeholder">02</span>
+                </div>
+
+                <div class="timeline-description">
+                  <span class="subheading">SELECTED WORK — 002</span>
+
+                  <h3>Beyond Imagination</h3>
+
+                  <p>
+                    A visual journey through digital illustration, character
+                    exploration, and imagination.
+                  </p>
+
+                  <div class="project-tags">
+                    <span>Illustration</span>
+                    <span>Digital Art</span>
+                  </div>
+
+                  <a href="#" class="timeline-view"> EXPLORE PROJECT ↗ </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- PROJECT 03 -->
+            <article class="timeline-project">
+              <div class="timeline-meta">
+                <span>03 / UI DESIGN</span>
+                <span>2026</span>
+              </div>
+
+              <div class="timeline-project-content">
+                <div class="timeline-image">
+                  <img
+                    src="assets/images/project-3.jpg"
+                    alt="UI Design Project"
+                    onerror="this.style.display = 'none'"
+                  />
+
+                  <span class="timeline-placeholder">03</span>
+                </div>
+
+                <div class="timeline-description">
+                  <span class="subheading">SELECTED WORK — 003</span>
+
+                  <h3>Digital Experience</h3>
+
+                  <p>
+                    Exploring digital interfaces with a focus on visual
+                    hierarchy and user experience.
+                  </p>
+
+                  <div class="project-tags">
+                    <span>UI Design</span>
+                    <span>UX Research</span>
+                  </div>
+
+                  <a href="#" class="timeline-view"> EXPLORE PROJECT ↗ </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="timeline-footer">
+            <span>SELECT A POINT TO EXPLORE</span>
+            <span>END OF TRANSMISSION.</span>
+          </div>
+        </div>
+
+        <p class="works-note reveal">MORE CREATIVE WORKS COMING SOON.</p>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="skills section" id="skills">
+        <div class="section-heading reveal">
+          <span class="section-number">03 / EXPERTISE</span>
+          <span class="section-line"></span>
+          <span class="section-caption">WHAT I DO</span>
+        </div>
+
+        <div class="skills-content">
+          <div class="skills-intro reveal">
+            <span class="subheading">MY CREATIVE SPACE</span>
+            <h2>
+              Ideas become
+              <span>visual reality.</span>
+            </h2>
+          </div>
+
+          <div class="skill-list">
+            <div class="skill-item reveal">
+              <span class="skill-index">01</span>
+              <div>
+                <h3>Graphic Design</h3>
+                <p>Visual communication, layout, branding, and composition.</p>
+              </div>
+              <span class="skill-arrow">↗</span>
+            </div>
+
+            <div class="skill-item reveal">
+              <span class="skill-index">02</span>
+              <div>
+                <h3>Digital Illustration</h3>
+                <p>Character design, digital painting, and visual art.</p>
+              </div>
+              <span class="skill-arrow">↗</span>
+            </div>
+
+            <div class="skill-item reveal">
+              <span class="skill-index">03</span>
+              <div>
+                <h3>UI/UX Design</h3>
+                <p>Interface exploration and user-centered design.</p>
+              </div>
+              <span class="skill-arrow">↗</span>
+            </div>
+
+            <div class="skill-item reveal">
+              <span class="skill-index">04</span>
+              <div>
+                <h3>Web Development</h3>
+                <p>Building creative digital experiences with code.</p>
+              </div>
+              <span class="skill-arrow">↗</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="contact section" id="contact">
+        <div class="section-heading reveal">
+          <span class="section-number">04 / CONTACT</span>
+          <span class="section-line"></span>
+          <span class="section-caption">GET IN TOUCH</span>
+        </div>
+
+        <div class="contact-content reveal">
+          <span class="subheading">HAVE AN IDEA?</span>
+
+          <h2>
+            Let's create
+            <span>something meaningful.</span>
+          </h2>
+
+          <a href="mailto:your@email.com" class="contact-button">
+            GET IN TOUCH <span>↗</span>
+          </a>
+        </div>
+
+        <div class="social-links reveal">
+          <a
+            href="https://instagram.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >INSTAGRAM ↗</a
+          >
+          <a
+            href="https://behance.net/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >BEHANCE ↗</a
+          >
+          <a
+            href="https://github.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GITHUB ↗</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <a href="#home" class="footer-logo">SANJACK<span>.</span></a>
+      <p>DESIGNED WITH INTENTION. CREATED WITH PASSION.</p>
+      <span>© <span id="year"></span> SANJACK. ALL RIGHTS RESERVED.</span>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
