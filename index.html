@@ -50,33 +50,108 @@
 
     <main>
       <!-- HERO -->
+      <!-- HERO (LAYERED PARALLAX) -->
       <section class="hero section" id="home">
-        <div class="hero-info reveal">
-          <span class="eyebrow">
-            <span class="status-dot"></span>
-            AVAILABLE FOR CREATIVE PROJECTS
-          </span>
+        <!-- Layer 1: Bulan & kabut -->
+        <div
+          class="hero-layer hero-layer--sky"
+          data-parallax-speed="0.58"
+          data-mouse-x="10"
+          data-mouse-y="6"
+          aria-hidden="true"
+        >
+          <img src="assets/images/hero-sky.png" alt="" />
         </div>
 
-        <div class="hero-content">
-          <p class="hero-pretitle reveal">CREATIVE MIND / VISUAL STORYTELLER</p>
+        <!-- Layer 2: Pegunungan jauh -->
+        <div
+          class="hero-layer hero-layer--far"
+          data-parallax-speed="0.4"
+          data-mouse-x="18"
+          data-mouse-y="8"
+          aria-hidden="true"
+        >
+          <img src="assets/images/hero-mountain.png" alt="" />
+        </div>
 
-          <h1 class="hero-title reveal">
-            SAN<span>JACK</span><span class="hero-dot">.</span>
-          </h1>
+        <!-- Layer 3: Konten utama hero -->
+        <div
+          class="hero-layer hero-layer--text"
+          data-parallax-speed="0.22"
+          data-mouse-x="6"
+          data-mouse-y="4"
+        >
+          <div class="hero-inner">
+            <div class="hero-info reveal">
+              <span class="eyebrow">
+                <span class="status-dot"></span>
+                AVAILABLE FOR CREATIVE PROJECTS
+              </span>
+            </div>
 
-          <div class="hero-bottom reveal">
-            <p class="hero-description">
-              Turning imagination into visual experiences. Exploring ideas
-              through design, illustration, and digital creativity.
-            </p>
+            <div class="hero-content">
+              <p class="hero-pretitle reveal">
+                CREATIVE MIND / VISUAL STORYTELLER
+              </p>
 
-            <a href="#works" class="explore-link">
-              EXPLORE MY WORKS
-              <span>↓</span>
-            </a>
+              <h1 class="hero-title reveal">
+                SAN<span>JACK</span><span class="hero-dot">.</span>
+              </h1>
+
+              <div class="hero-bottom reveal">
+                <p class="hero-description">
+                  Turning imagination into visual experiences. Exploring ideas
+                  through design, illustration, and digital creativity.
+                </p>
+
+                <a href="#works" class="explore-link">
+                  EXPLORE MY WORKS
+                  <span>↓</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
+
+        <!-- Layer 4: Bukit tengah + karakter -->
+        <div
+          class="hero-layer hero-layer--mid"
+          data-parallax-speed="0.1"
+          data-mouse-x="28"
+          data-mouse-y="10"
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 1440 300"
+            preserveAspectRatio="none"
+            class="hero-svg"
+          >
+            <path
+              fill="#0c0f16"
+              d="M0,165 C180,95 320,210 520,145 C720,80 900,190 1120,120 C1260,75 1360,130 1440,110 L1440,300 L0,300 Z"
+            />
+          </svg>
+
+          <img
+            class="hero-character"
+            src="assets/images/hero-character.png"
+            alt=""
+          />
+        </div>
+
+        <!-- Layer 5: Batu & semak/pakis depan -->
+        <div
+          class="hero-layer hero-layer--front"
+          data-parallax-speed="0"
+          data-mouse-x="36"
+          data-mouse-y="10"
+          aria-hidden="true"
+        >
+          <img src="assets/images/hero-foreground.png" alt="" />
+        </div>
+
+        <!-- Gradasi halus supaya transisi ke About tidak terpotong -->
+        <div class="hero-fade" aria-hidden="true"></div>
 
         <div class="hero-decoration">
           <span>THE ART OF VISUAL STORYTELLING</span>

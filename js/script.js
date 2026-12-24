@@ -390,20 +390,95 @@ if (canvas && ctx) {
 }
 
 /* =========================================
-   09. LENIS SMOOTH SCROLL
+   09. LENIS SMOOTH SCROLL & HERO PARALLAX
 ========================================= */
 
-const lenis = new Lenis({
-  duration: 1.4,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  wheelMultiplier: 0.9,
-  touchMultiplier: 1,
-  infinite: false,
-});
+const heroSection = document.getElementById("home");
+const parallaxLayers = document.querySelectorAll("[data-parallax-speed]");
+const canUseMouseParallax = window.matchMedia("(pointer: fine)").matches;
+
+let targetMouseX = 0;
+let targetMouseY = 0;
+let currentMouseX = 0;
+let currentMouseY = 0;
+let latestScrollY = window.scrollY;
+
+if (canUseMouseParallax && !prefersReducedMotion) {
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      targetMouseX = event.clientX / window.innerWidth - 0.5;
+      targetMouseY = event.clientY / window.innerHeight - 0.5;
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("pointerleave", () => {
+    targetMouseX = 0;
+    targetMouseY = 0;
+  });
+}
+
+window.addEventListener(
+  "scroll",
+  () => {
+    latestScrollY = window.scrollY;
+  },
+  { passive: true },
+);
+
+function updateHeroParallax() {
+  if (!heroSection || parallaxLayers.length === 0 || prefersReducedMotion) {
+    return;
+  }
+
+  const heroHeight = heroSection.offsetHeight;
+  if (latestScrollY > heroHeight + 250) return;
+
+  currentMouseX += (targetMouseX - currentMouseX) * 0.08;
+  currentMouseY += (targetMouseY - currentMouseY) * 0.08;
+
+  const isSmallScreen = window.innerWidth <= 650;
+  const scrollFactor = isSmallScreen ? 0.55 : 1;
+
+  parallaxLayers.forEach((layer) => {
+    const speed = parseFloat(layer.dataset.parallaxSpeed) || 0;
+    const mouseStrengthX = canUseMouseParallax
+      ? parseFloat(layer.dataset.mouseX) || 0
+      : 0;
+    const mouseStrengthY = canUseMouseParallax
+      ? parseFloat(layer.dataset.mouseY) || 0
+      : 0;
+
+    const yScroll = Math.max(0, latestScrollY) * speed * scrollFactor;
+    const xOffset = currentMouseX * mouseStrengthX;
+    const yOffset = yScroll + currentMouseY * mouseStrengthY;
+
+    layer.style.transform = `translate3d(${xOffset.toFixed(2)}px, ${yOffset.toFixed(2)}px, 0)`;
+  });
+}
+
+const lenis =
+  typeof Lenis !== "undefined"
+    ? new Lenis({
+        duration: 1.4,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1,
+        infinite: false,
+      })
+    : null;
+
+if (lenis) {
+  lenis.on("scroll", ({ scroll }) => {
+    latestScrollY = scroll;
+  });
+}
 
 function raf(time) {
-  lenis.raf(time);
+  if (lenis) lenis.raf(time);
+  updateHeroParallax();
   requestAnimationFrame(raf);
 }
 
@@ -417,10 +492,14 @@ document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
     if (target) {
       e.preventDefault();
 
-      lenis.scrollTo(target, {
-        offset: -90,
-        duration: 1.6,
-      });
+      if (lenis) {
+        lenis.scrollTo(target, {
+          offset: -90,
+          duration: 1.6,
+        });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
 
       history.pushState(null, "", this.getAttribute("href"));
     }

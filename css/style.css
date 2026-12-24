@@ -250,12 +250,13 @@ button {
   letter-spacing: 3px;
 }
 
-/* 05. HERO
+/* 05. HERO (LAYERED PARALLAX)
 ========================================= */
 
 .hero {
+  position: relative;
   min-height: 100vh;
-  padding: 170px 12% 90px;
+  padding: 120px 12% clamp(190px, 26vh, 250px);
 
   display: flex;
   flex-direction: column;
@@ -264,27 +265,127 @@ button {
   overflow: hidden;
 }
 
-.hero::before {
-  content: "";
+/* Base parallax layers */
+
+.hero-layer {
   position: absolute;
-  top: 5%;
-  right: -150px;
-
-  width: 700px;
-  height: 700px;
-  border-radius: 50%;
-
-  background: radial-gradient(
-    circle,
-    rgba(125, 140, 165, 0.13),
-    transparent 70%
-  );
-
   pointer-events: none;
+  will-change: transform;
 }
 
+.hero-layer img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.hero-layer .hero-character {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  max-width: min(42vw, 480px);
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.hero-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Layer 1: Bulan & kabut (digeser rapi ke kanan atas) */
+
+.hero-layer--sky {
+  inset: -6%;
+  z-index: 1;
+}
+
+.hero-layer--sky img {
+  top: 4%;
+  right: 4%;
+  left: auto;
+  bottom: auto;
+  width: min(68%, 960px);
+  height: auto;
+  max-height: 68%;
+  object-fit: contain;
+  object-position: right top;
+  opacity: 0.85;
+}
+
+/* Layer 2: Pegunungan jauh */
+
+.hero-layer--far {
+  left: -48px;
+  right: -48px;
+  bottom: -24px;
+  height: 68vh;
+  min-height: 320px;
+  z-index: 2;
+}
+
+/* Layer 3: Hero Text */
+
+.hero-layer--text {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  pointer-events: auto;
+}
+
+.hero-inner {
+  width: 100%;
+}
+
+/* Layer 4: Bukit tengah + karakter */
+
+.hero-layer--mid {
+  left: -48px;
+  right: -48px;
+  bottom: -24px;
+  height: 32vh;
+  max-height: 300px;
+  min-height: 170px;
+  z-index: 4;
+}
+
+/* Layer 5: Batu & semak/pakis depan */
+
+.hero-layer--front {
+  left: -48px;
+  right: -48px;
+  bottom: -24px;
+  height: 48vh;
+  min-height: 230px;
+  z-index: 5;
+}
+
+/* Gradasi halus ke section About */
+
+.hero-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 75px;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 0%, transparent 100%);
+}
+
+/* Hero Text Styling */
+
 .hero-info {
-  margin-bottom: 65px;
+  margin-bottom: 50px;
 }
 
 .eyebrow {
@@ -318,6 +419,7 @@ button {
   letter-spacing: -8px;
   line-height: 0.95;
   white-space: nowrap;
+  text-shadow: 0 10px 40px rgba(9, 10, 13, 0.7);
 }
 
 .hero-title span:first-child {
@@ -333,7 +435,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  margin-top: 55px;
+  margin-top: 45px;
 }
 
 .hero-description {
@@ -369,11 +471,12 @@ button {
   bottom: 35px;
   left: 12%;
   right: 12%;
+  z-index: 7;
 
   display: flex;
   justify-content: space-between;
 
-  color: #555963;
+  color: #6a6f7b;
   font-size: 9px;
   letter-spacing: 2px;
 }
@@ -382,6 +485,7 @@ button {
   position: absolute;
   right: 5%;
   bottom: 100px;
+  z-index: 7;
 
   writing-mode: vertical-rl;
   color: var(--muted);
@@ -1115,12 +1219,34 @@ button {
   /* Hero */
 
   .hero {
-    min-height: 90vh;
-    padding: 130px 7% 120px;
+    min-height: 92vh;
+    padding: 120px 7% 190px;
+  }
+
+  .hero-layer--sky img {
+    top: 6%;
+    right: -6%;
+    width: 92%;
+    max-height: 55%;
+  }
+
+  .hero-layer--far {
+    height: 44vh;
+    min-height: 220px;
+  }
+
+  .hero-layer--mid {
+    height: 24vh;
+    min-height: 150px;
+  }
+
+  .hero-layer--front {
+    height: 26vh;
+    min-height: 135px;
   }
 
   .hero-info {
-    margin-bottom: 70px;
+    margin-bottom: 45px;
   }
 
   .hero-title {
@@ -1152,7 +1278,7 @@ button {
   .scroll-indicator {
     display: none;
   }
-
+  
   /* General sections */
 
   .section {
