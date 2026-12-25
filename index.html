@@ -20,6 +20,65 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+
+    <!-- AUDIO BACKSOUND -->
+    <audio id="bgMusic" loop preload="metadata">
+      <source src="assets/audio/backsound.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- INTRO SOUND GATE -->
+    <div
+      class="intro-gate"
+      id="introGate"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="introGateTitle"
+    >
+      <div class="intro-gate-inner">
+        <span class="intro-gate-eyebrow">PORTFOLIO EXPERIENCE</span>
+        <h2 class="intro-gate-title" id="introGateTitle">
+          SAN<span>JACK</span>.
+        </h2>
+        <p class="intro-gate-text">
+          BEST EXPERIENCED WITH SOUND
+        </p>
+
+        <div class="intro-gate-actions">
+          <button
+            type="button"
+            class="gate-btn gate-btn--primary"
+            id="enterWithSound"
+          >
+            ENTER WITH SOUND
+          </button>
+          <button
+            type="button"
+            class="gate-btn gate-btn--ghost"
+            id="enterMuted"
+          >
+            ENTER WITHOUT SOUND
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING SOUND TOGGLE -->
+    <button
+      type="button"
+      class="sound-toggle"
+      id="soundToggle"
+      aria-pressed="false"
+      aria-label="Nyalakan musik latar"
+    >
+      <span class="sound-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+      <span class="sound-label" id="soundLabel">SOUND OFF</span>
+    </button>
+    
     <!-- ATMOSPHERIC BACKGROUND -->
     <canvas id="particleCanvas" class="background-canvas"></canvas>
 
@@ -513,6 +572,23 @@
       <a href="#home" class="footer-logo">SANJACK<span>.</span></a>
       <p>DESIGNED WITH INTENTION. CREATED WITH PASSION.</p>
       <span>© <span id="year"></span> SANJACK. ALL RIGHTS RESERVED.</span>
+
+      <p class="music-credit">
+        Music:
+        <a
+          href="https://breakingcopyright.com/song/punch-deck-ethereal"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Ethereal</a
+        >
+        by Punch Deck | Creative Commons (CC BY 3.0) |
+        <a
+          href="https://creativecommons.org/licenses/by/3.0/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >License</a
+        >
+      </p>
     </footer>
 
     <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>

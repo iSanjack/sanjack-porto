@@ -506,7 +506,151 @@ document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
   });
 });
 
-/* 010. CONSOLE MESSAGE
+/* =========================================
+   10. CINEMATIC AUDIO CONTROLLER
+========================================= */
+
+const bgMusic = document.getElementById("bgMusic");
+const introGate = document.getElementById("introGate");
+const enterWithSoundBtn = document.getElementById("enterWithSound");
+const enterMutedBtn = document.getElementById("enterMuted");
+const soundToggleBtn = document.getElementById("soundToggle");
+const soundLabel = document.getElementById("soundLabel");
+
+if (bgMusic && soundToggleBtn) {
+  const TARGET_VOLUME = 0.35; // 35% agar nyaman didengar di latar belakang
+  let isSoundOn = false;
+  let fadeRafId = null;
+
+  function setToggleUI(playing) {
+    soundToggleBtn.classList.toggle("is-playing", playing);
+    soundToggleBtn.setAttribute("aria-pressed", String(playing));
+    soundToggleBtn.setAttribute(
+      "aria-label",
+      playing ? "Matikan musik latar" : "Nyalakan musik latar",
+    );
+
+    if (soundLabel) {
+      soundLabel.textContent = playing ? "SOUND ON" : "SOUND OFF";
+    }
+  }
+
+  function fadeVolume(targetVolume, durationMs, onComplete) {
+    if (fadeRafId) {
+      cancelAnimationFrame(fadeRafId);
+      fadeRafId = null;
+    }
+
+    const startVolume = bgMusic.volume;
+    const startTime = performance.now();
+
+    function step(now) {
+      const progress = Math.min(1, (now - startTime) / durationMs);
+      const nextVolume = startVolume + (targetVolume - startVolume) * progress;
+
+      // Clamp antara 0 dan 1 agar aman di semua browser
+      bgMusic.volume = Math.max(0, Math.min(1, nextVolume));
+
+      if (progress < 1) {
+        fadeRafId = requestAnimationFrame(step);
+      } else {
+        fadeRafId = null;
+        if (onComplete) onComplete();
+      }
+    }
+
+    fadeRafId = requestAnimationFrame(step);
+  }
+
+  async function turnSoundOn() {
+    isSoundOn = true;
+    bgMusic.volume = 0;
+
+    try {
+      await bgMusic.play();
+      setToggleUI(true);
+      fadeVolume(TARGET_VOLUME, 1500);
+    } catch (err) {
+      // Tetap lanjutkan UI jika file audio belum ada atau diblokir browser
+      isSoundOn = false;
+      setToggleUI(false);
+      console.warn("Audio belum bisa diputar:", err);
+    }
+  }
+
+  function turnSoundOff() {
+    isSoundOn = false;
+    setToggleUI(false);
+
+    fadeVolume(0, 600, () => {
+      if (!isSoundOn) {
+        bgMusic.pause();
+      }
+    });
+  }
+
+  function closeIntroGate() {
+    if (!introGate) return;
+    introGate.classList.add("is-hidden");
+    document.body.style.overflow = "";
+
+    if (typeof lenis !== "undefined" && lenis) {
+      lenis.start();
+    }
+  }
+
+  // Kunci scroll sementara selama intro gate tampil
+  if (introGate) {
+    document.body.style.overflow = "hidden";
+    if (typeof lenis !== "undefined" && lenis) {
+      lenis.stop();
+    }
+
+    enterWithSoundBtn?.addEventListener("click", () => {
+      closeIntroGate();
+      turnSoundOn();
+    });
+
+    enterMutedBtn?.addEventListener("click", () => {
+      closeIntroGate();
+      setToggleUI(false);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !introGate.classList.contains("is-hidden")) {
+        closeIntroGate();
+        setToggleUI(false);
+      }
+    });
+  }
+
+  // Tombol floating toggle on/off
+  soundToggleBtn.addEventListener("click", () => {
+    if (isSoundOn) {
+      turnSoundOff();
+    } else {
+      turnSoundOn();
+    }
+  });
+
+  // Jeda otomatis saat pindah tab, lanjut lagi saat kembali (jika sebelumnya ON)
+  document.addEventListener("visibilitychange", () => {
+    if (!isSoundOn) return;
+
+    if (document.hidden) {
+      fadeVolume(0, 400, () => {
+        if (document.hidden) bgMusic.pause();
+      });
+    } else {
+      bgMusic
+        .play()
+        .then(() => fadeVolume(TARGET_VOLUME, 900))
+        .catch(() => {});
+    }
+  });
+}
+
+/* 11. CONSOLE MESSAGE
 ========================================= */
 
 console.log(
